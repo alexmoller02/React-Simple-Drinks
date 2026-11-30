@@ -1,28 +1,36 @@
 import React from "react";
 import {
-  Typography,
   Card,
+  CardActionArea,
   CardContent,
   CardMedia,
+  Typography,
 } from "@mui/material";
-import { useNavigate } from 'react-router-dom';
-import './styles.css';
+import { Link } from "react-router-dom";
+import "./styles.css";
 
-const DrinkCard = ({ id, drink, image }) => {
-  const navigate = useNavigate(); //USed to navigate user with react-router-dom
-
-  return (
-    <Card className="drink-card" onClick={() => navigate(`/drinks/${id}`)} component="li">
+const DrinkCard = ({ id, drink, image }) => (
+  <Card className="drink-card" component="li">
+    <CardActionArea
+      component={Link}
+      to={`/drinks/${id}`}
+      sx={{
+        "&.Mui-focusVisible": {
+          outline: "3px solid currentColor",
+          outlineOffset: "-3px",
+        },
+      }}
+    >
       <div className="drink-card-image">
-        <CardMedia component="img" height="200" alt={drink} image={image} />
+        <CardMedia component="img" height="200" alt="" image={image} />
       </div>
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
-          <Typography>{drink}</Typography>
+          {drink}
         </Typography>
       </CardContent>
-    </Card>
-  );
-};
+    </CardActionArea>
+  </Card>
+);
 
 export default DrinkCard;
