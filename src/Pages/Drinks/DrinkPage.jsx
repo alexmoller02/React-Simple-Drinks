@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAPI } from '../../Contexts/APIContext';
-import { Feedback } from '../../Components';
+import { Feedback, Loading } from '../../Components';
 import './drink-page.css';
 
 const DrinkPage = () => {
@@ -44,7 +44,7 @@ const DrinkPage = () => {
   return (
     <main className="drink-page">
       <Link className="drink-page-back" to="/">← Back to drinks</Link>
-      {loading ? <p className="drink-page-status" role="status">Loading drink...</p> : error ? (
+      {loading ? <Loading /> : error ? (
         <Feedback message={error} isError />
       ) : drink ? (
         <article className="drink-detail">

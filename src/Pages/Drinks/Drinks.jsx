@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { TextField } from "@mui/material";
 import { useAPI } from "../../Contexts/APIContext";
-import { DrinkCard, Feedback } from "../../Components";
+import { DrinkCard, Feedback, Loading } from "../../Components";
 import "./styles.css";
 
 function Drinks() {
@@ -74,7 +74,7 @@ function Drinks() {
           },
         }}
       />
-      {loading && <p>Loading drinks...</p>}
+      {loading && <Loading />}
       {error && <Feedback message={error} isError />}
       {!loading && !error && searchTerm && drinks.length === 0 && (
         <Feedback message={`No drinks found for "${searchTerm}".`} isError />
