@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAPI } from '../../Contexts/APIContext';
+import { Feedback } from '../../Components';
 import './drink-page.css';
 
 const DrinkPage = () => {
@@ -15,7 +16,7 @@ const DrinkPage = () => {
       try {
         const drink = await getDrink(id);
         if (active) setResult({ id, drink, error: '' });
-      } catch (error) {
+      } catch {
         if (active) {
           setResult({ id, drink: null, error: 'Unable to load drink. Please try again later.' });
         }
@@ -44,7 +45,7 @@ const DrinkPage = () => {
     <main className="drink-page">
       <Link className="drink-page-back" to="/">← Back to drinks</Link>
       {loading ? <p className="drink-page-status" role="status">Loading drink...</p> : error ? (
-        <p className="drink-page-status" role="alert">{error}</p>
+        <Feedback message={error} isError />
       ) : drink ? (
         <article className="drink-detail">
           <img className="drink-detail-image" src={drink.strDrinkThumb} alt={drink.strDrink} />
@@ -73,7 +74,7 @@ const DrinkPage = () => {
           </section>
           </div>
         </article>
-      ) : <p className="drink-page-status">Drink not found.</p>}
+      ) : <Feedback message="Drink not found." isError />}
     </main>
   );
 };
