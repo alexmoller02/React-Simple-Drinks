@@ -74,7 +74,7 @@ function Drinks() {
           },
         }}
       />
-      {loading && <Loading />}
+      {loading && <Loading msg={"Asking bartender for your drinks..."} />}
       {error && <Feedback message={error} isError />}
       {!loading && !error && searchTerm && drinks.length === 0 && (
         <Feedback message={`No drinks found for "${searchTerm}".`} isError />

@@ -44,7 +44,7 @@ const DrinkPage = () => {
   return (
     <main className="drink-page">
       <Link className="drink-page-back" to="/">← Back to drinks</Link>
-      {loading ? <Loading /> : error ? (
+      {loading ? <Loading msg={"Getting the drink for you..."} /> : error ? (
         <Feedback message={error} isError />
       ) : drink ? (
         <article className="drink-detail">
